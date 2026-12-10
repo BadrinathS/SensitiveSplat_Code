@@ -126,4 +126,13 @@ run_*.sh          evaluation and timing runners
 
 ## Acknowledgements
 
-Built on [NoPoSplat](https://github.com/cvg/NoPoSplat).
+This project is built on top of [NoPoSplat](https://github.com/cvg/NoPoSplat), and reuses
+components from [DUSt3R / CroCo](https://github.com/naver/dust3r),
+[MASt3R](https://github.com/naver/mast3r), and
+[diff-gaussian-rasterization-w-pose](https://github.com/rmurai0610/diff-gaussian-rasterization-w-pose).
+We thank the authors for releasing their code.
+
+## License
+
+Released under the MIT License. Third-party components retain their original licenses
+(see the headers in the corresponding source files).
