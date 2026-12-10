@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Outputs / logs / runs
+outputs/
+logs/
+wandb/
+*.log
+timing_*.txt
+
+# Checkpoints / weights
+*.ckpt
+*.pth
+pretrained_weights/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

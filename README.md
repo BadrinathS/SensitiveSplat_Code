@@ -2,14 +2,21 @@
 
 **Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self-Distillation**
 
-SensitiveSplat is a pose-free, feed-forward novel-view-synthesis method built on Gaussian
-Splatting. Given a few context images (no camera poses), an encoder predicts one 3D Gaussian
-per pixel. A **Rendering Sensitivity Score (RSS)** — a reference-free, optimization-free measure
-of how much each Gaussian influences the rendered image, obtained from a single backward pass
-through the renderer — then drives a structured, budget-aware pruning of the Gaussians. The
-retained primitives are re-predicted by a sensitivity-aware decoder and anchored to the
-full-budget model through self-distillation, keeping reconstruction quality while rendering
-substantially faster.
+Feed-forward 3D Gaussian reconstruction has shown remarkable success by enabling rapid scene
+reconstruction through the direct prediction of a fixed number of Gaussian primitives. Yet the
+resulting representations scale with the number of input views rather than the underlying scene
+complexity, producing redundant Gaussians in dense-view settings and unnecessarily increasing
+memory, storage, and rendering costs. Existing approaches mitigate this through post hoc pruning,
+but require costly per-scene optimization or rely on heuristic importance measures that fail to
+capture each Gaussian's true contribution to rendering. We introduce SensitiveSplat, a controllable
+feed-forward 3D Gaussian framework that enables continuous adjustment of the primitive budget
+without per-scene optimization. Our key contribution is a Rendering Sensitivity Score (RSS), a
+rendering-aware importance measure that identifies low-contributing Gaussians for principled
+pruning, while a self-distillation strategy preserves geometric and visual fidelity in the compact
+representation. Across multiple datasets and pruning levels, SensitiveSplat achieves
+state-of-the-art reconstruction quality, outperforming prior methods by up to 3 dB PSNR while
+delivering a 2.4× rendering speedup. Moreover, RSS serves as a general-purpose ranking signal that
+improves existing feed-forward backbones without retraining.
 
 ---
 
@@ -32,9 +39,7 @@ pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 \
 pip install -r requirements.txt
 
 # 4. compile the RoPE CUDA kernels (CroCo v2)
-cd src/model/encoder/backbone/croco/curope/
-python setup.py build_ext --inplace
-cd -
+(cd src/model/encoder/backbone/croco/curope/ && python setup.py build_ext --inplace)
 ```
 
 ## 2. Data
@@ -44,7 +49,6 @@ chunked format used by the loader, then point the config at it.
 
 - Evaluation index files are provided in [`assets/`](assets/)
   (`evaluation_index_re10k.json`, `evaluation_index_acid.json`).
-- DL3DV can be converted with [`src/scripts/convert_dl3dv.py`](src/scripts/convert_dl3dv.py).
 
 Any path marked **`# FILL HERE`** in the scripts/configs must be set to your local location
 before running (dataset root, checkpoint, etc.).
@@ -116,6 +120,4 @@ run_*.sh          evaluation and timing runners
 
 ## Acknowledgements
 
-Built on [NoPoSplat](https://github.com/cvg/NoPoSplat) and the CroCo / DUSt3R / MASt3R line of
-work. Please also respect the licenses of those upstream projects.
-# SensitiveSplat_Code
+Built on [NoPoSplat](https://github.com/cvg/NoPoSplat).

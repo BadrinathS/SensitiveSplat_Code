@@ -1,0 +1,43 @@
+# @package _global_
+
+defaults:
+  - /dataset@_group_.re10k: re10k
+  - override /model/encoder: noposplat
+  - override /model/encoder/backbone: croco
+  - override /loss: [mse, lpips]
+
+wandb:
+  name: acid
+  tags: [acid, 256x256]
+
+model:
+  encoder:
+    gs_params_head_type: dpt_gs
+    pose_free: true
+    intrinsics_embed_loc: encoder
+    intrinsics_embed_type: token
+    pretrained_weights: './pretrained_weights/acid.ckpt'
+  decoder:
+    make_scale_invariant: true
+
+dataset:
+  re10k:
+    roots: []   # FILL HERE  (path to the ACID dataset, or pass dataset.re10k.roots=[...] on the CLI)
+    view_sampler:
+      warm_up_steps: 9375
+
+optimizer:
+  lr: 2e-4
+  warm_up_steps: 125
+  backbone_lr_multiplier: 0.1
+
+data_loader:
+  train:
+    batch_size: 16
+
+trainer:
+  max_steps: 50000
+  val_check_interval: 1000000000
+
+checkpointing:
+  every_n_train_steps: 50

@@ -1,0 +1,52 @@
+# @package _global_
+# SENSITIVE model evaluation on ACID (dynamic scenes).
+
+defaults:
+  - /dataset@_group_.re10k: re10k
+  - override /dataset/view_sampler@dataset.re10k.view_sampler: evaluation
+  - override /dataset/view_sampler_dataset_specific_config@dataset.re10k.view_sampler: evaluation_re10k
+  - override /model/encoder: noposplat
+  - override /model/encoder/backbone: croco
+  - override /loss: [mse, lpips]
+
+wandb:
+  name: sensitive_acid
+  tags: [sensitive, acid, 256x256]
+
+model:
+  encoder:
+    gs_params_head_type: dpt_gs
+    pose_free: true
+    intrinsics_embed_loc: encoder
+    intrinsics_embed_type: token
+    pretrained_weights: ''   # set via CLI: model.encoder.pretrained_weights=/path/to/ckpt
+  decoder:
+    make_scale_invariant: true
+
+dataset:
+  re10k:
+    roots: []   # set via CLI: dataset.re10k.roots=[/path/to/acid]
+    view_sampler:
+      warm_up_steps: 9375
+
+optimizer:
+  lr: 2e-4
+  warm_up_steps: 125
+  backbone_lr_multiplier: 0.1
+
+data_loader:
+  train:
+    batch_size: 16
+
+trainer:
+  max_steps: 18751
+  val_check_interval: 500
+
+checkpointing:
+  every_n_train_steps: 5000
+
+test:
+  dataset_name: acid
+  save_pointmaps: true
+  save_ply: false
+  max_scenes: 5

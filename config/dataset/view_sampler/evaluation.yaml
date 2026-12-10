@@ -1,0 +1,5 @@
+name: evaluation
+
+index_path: assets/evaluation_index_re10k.json
+num_context_views: 4
+warm_up_steps: 0
