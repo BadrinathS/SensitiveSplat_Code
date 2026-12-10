@@ -1,6 +1,12 @@
-# SensitiveSplat
+<h1 align="center">SensitiveSplat: Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self-Distillation</h1>
 
-**Feed-Forward Controllable 3D Gaussian Splatting via Rendering Sensitivity and Self-Distillation**
+<p align="center"><b>AAAI 2027</b></p>
+
+<p align="center">
+  <a href="https://badrinaths.github.io/SensitiveSplat/">Project Page</a>
+  &nbsp;·&nbsp;
+  <a href="#">Paper</a>
+</p>
 
 Feed-forward 3D Gaussian reconstruction has shown remarkable success by enabling rapid scene
 reconstruction through the direct prediction of a fixed number of Gaussian primitives. Yet the
