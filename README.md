@@ -6,6 +6,8 @@
   <a href="https://badrinaths.github.io/SensitiveSplat/">Project Page</a>
   &nbsp;·&nbsp;
   <a href="#">Paper</a>
+  &nbsp;·&nbsp;
+  <a href="https://huggingface.co/srihar2k3/sensitive-splat">Models</a>
 </p>
 
 Feed-forward 3D Gaussian reconstruction has shown remarkable success by enabling rapid scene
@@ -59,7 +61,23 @@ chunked format used by the loader, then point the config at it.
 Any path marked **`# FILL HERE`** in the scripts/configs must be set to your local location
 before running (dataset root, checkpoint, etc.).
 
-## 3. Evaluation (pruning sweep)
+## 3. Checkpoints
+
+Trained models are on Hugging Face: https://huggingface.co/srihar2k3/sensitive-splat
+
+- `re10k.ckpt` — RealEstate10K
+- `acid.ckpt` — ACID
+
+Download them and point the checkpoint path to the file (`CKPT` in the run scripts, or
+`checkpointing.load=` on the command line).
+
+```bash
+pip install -U huggingface_hub
+hf download srihar2k3/sensitive-splat re10k.ckpt --local-dir checkpoints
+hf download srihar2k3/sensitive-splat acid.ckpt  --local-dir checkpoints
+```
+
+## 4. Evaluation (pruning sweep)
 
 The runner evaluates a full pruning sweep (0% → 70%) in a **single model load**: the encoder,
 RSS and K-means run once per scene, and only the mask is rebuilt per fraction.
@@ -94,7 +112,7 @@ Notes:
 Metrics (PSNR / SSIM / LPIPS) per fraction are written to
 `outputs/test/{dataset_name}/prune_{frac}/metrics_summary.{json,csv}`.
 
-## 4. Training
+## 5. Training
 
 ```bash
 # Base novel-view-synthesis training
@@ -109,7 +127,7 @@ python -m src.main +experiment=sensitive_re10k \
 Hydra overrides work anywhere on the command line, e.g.
 `trainer.max_steps=100000 optimizer.lr=3e-4`.
 
-## 5. Repository layout
+## 6. Repository layout
 
 ```
 src/              core implementation

@@ -6,7 +6,7 @@ set -euo pipefail
 # ---- config ----
 
 GPU=1
-CKPT="/path/to/acid_checkpoint.ckpt"         # FILL HERE
+CKPT="/path/to/acid.ckpt"         # FILL HERE  (download: huggingface.co/srihar2k3/sensitive-splat)
 EVAL_INDEX="$(pwd)/assets/evaluation_index_acid.json"
 DATASET_ROOT="/path/to/acid"                 # FILL HERE
 OUTPUT_DIR="$(pwd)/outputs/test"

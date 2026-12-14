@@ -6,7 +6,7 @@ set -euo pipefail
 # ---- config ----
 
 GPU=2
-CKPT="/path/to/re10k_checkpoint.ckpt"        # FILL HERE
+CKPT="/path/to/re10k.ckpt"        # FILL HERE  (download: huggingface.co/srihar2k3/sensitive-splat)
 EVAL_INDEX="$(pwd)/assets/evaluation_index_re10k.json"
 DATASET_ROOT="/path/to/re10k"                # FILL HERE
 OUTPUT_DIR="$(pwd)/outputs/test"
