@@ -11,17 +11,20 @@ EVAL_INDEX="$(pwd)/assets/evaluation_index_acid.json"
 DATASET_ROOT="/path/to/acid"                 # FILL HERE
 OUTPUT_DIR="$(pwd)/outputs/test"
 
-# Scene(s) to evaluate — space-separated, comma-joined automatically
+# Scenes to evaluate — space-separated, comma-joined automatically. Leave empty ("") for all scenes.
 SCENES="0b6accf51460a0b1 1c0cf7bd20565135 1f5ba6f390f7d040 3c2a75372fe6f072 5ed91f2069b6235a 6b583722bbdf4c0b 6d90c54ca6238553 7ad139af09ddd79a 7c9494fd4f106d9c 8d3989a5152c685b 20a2b54bb845c6e8 9b9d21d5d9b37b5d 9d135df6deed8d75 00eb680b51e30523"
 
 # Pruning fractions — all evaluated in a single model load
 PRUNE_LIST="[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7]"
 
+# How many scenes: -1 = full benchmark, or set a number for a quick subset
+MAX_SCENES=-1
+
 # output flags
 SAVE_IMAGE=true
 SAVE_VIDEO=true
 SAVE_COMPARE=true
-SAVE_POINTMAPS=true
+SAVE_POINTMAPS=true    # slow; set false for metrics-only runs
 SAVE_PLY=true
 COMPUTE_SCORES=true
 
@@ -44,7 +47,7 @@ CUDA_VISIBLE_DEVICES=${GPU} python -m src.main \
     test.dataset_name=acid \
     "test.fractions_to_prune=${PRUNE_LIST}" \
     "test.scene_filter='${SCENE_FILTER}'" \
-    test.max_scenes=-1 \
+    test.max_scenes=${MAX_SCENES} \
     test.save_image=${SAVE_IMAGE} \
     test.save_video=${SAVE_VIDEO} \
     test.save_compare=${SAVE_COMPARE} \
@@ -56,3 +59,4 @@ CUDA_VISIBLE_DEVICES=${GPU} python -m src.main \
 echo ""
 echo "============================================================"
 echo "ACID sweep done. Outputs in: ${OUTPUT_DIR}/acid/"
+# Metrics (PSNR/SSIM/LPIPS) per fraction: outputs/test/{dataset_name}/prune_{frac}/metrics_summary.{json,csv}

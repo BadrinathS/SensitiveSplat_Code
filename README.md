@@ -30,24 +30,12 @@ improves existing feed-forward backbones without retraining.
 
 ## 1. Setup
 
-Requires Python 3.10, PyTorch 2.1.2 + CUDA 11.8, and a working CUDA toolchain (the rasterizer
-and RoPE kernels are compiled from source).
+The environment is the same as [NoPoSplat](https://github.com/cvg/NoPoSplat) (Python 3.10,
+PyTorch 2.1.2 + CUDA 11.8, the custom rasterizer, and the CroCo RoPE CUDA kernels). Follow
+NoPoSplat's setup, then install this repo's requirements:
 
 ```bash
-# 1. environment
-conda create -y -n sensitivesplat python=3.10
-conda activate sensitivesplat
-
-# 2. PyTorch (CUDA 11.8)
-pip install torch==2.1.2 torchvision==0.16.2 torchaudio==2.1.2 \
-    --index-url https://download.pytorch.org/whl/cu118
-
-# 3. dependencies (includes the custom rasterizer diff-gaussian-rasterization-w-pose,
-#    built from source)
 pip install -r requirements.txt
-
-# 4. compile the RoPE CUDA kernels (CroCo v2)
-(cd src/model/encoder/backbone/croco/curope/ && python setup.py build_ext --inplace)
 ```
 
 ## 2. Data
@@ -77,7 +65,7 @@ hf download srihar2k3/sensitive-splat re10k.ckpt --local-dir checkpoints
 hf download srihar2k3/sensitive-splat acid.ckpt  --local-dir checkpoints
 ```
 
-## 4. Evaluation (pruning sweep)
+## 4. Evaluation
 
 The runner evaluates a full pruning sweep (0% → 70%) in a **single model load**: the encoder,
 RSS and K-means run once per scene, and only the mask is rebuilt per fraction.
@@ -89,28 +77,7 @@ bash run_acid.sh       # ACID
 bash run_all.sh        # both, one per GPU (add --sequential to run on a single GPU)
 ```
 
-Or call the entry point directly:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 python -m src.main \
-    +experiment=re10k mode=test \
-    checkpointing.load=/path/to/checkpoint.ckpt \
-    dataset/view_sampler@dataset.re10k.view_sampler=evaluation \
-    dataset.re10k.view_sampler.index_path=assets/evaluation_index_re10k.json \
-    dataset.re10k.roots=[/path/to/re10k] \
-    test.dataset_name=realestate10k \
-    "test.fractions_to_prune=[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7]" \
-    test.max_scenes=-1
-```
-
-Notes:
-- `test.max_scenes` defaults to `5`; pass `test.max_scenes=-1` for a full-benchmark run.
-- `test.fractions_to_prune` is a list; all fractions are evaluated in one model load.
-- `test.scene_filter` is a comma-separated list of scene IDs (empty = all scenes).
-- `test.save_pointmaps=true` is slow — turn it off for pure metrics runs.
-
-Metrics (PSNR / SSIM / LPIPS) per fraction are written to
-`outputs/test/{dataset_name}/prune_{frac}/metrics_summary.{json,csv}`.
+Options are set in the CONFIGURATION block at the top of each script.
 
 ## 5. Training
 
@@ -123,9 +90,6 @@ python -m src.main +experiment=sensitive_re10k \
     model.encoder.pretrained_weights=/path/to/base_weights.ckpt \
     dataset.re10k.roots=[/path/to/re10k]
 ```
-
-Hydra overrides work anywhere on the command line, e.g.
-`trainer.max_steps=100000 optimizer.lr=3e-4`.
 
 ## 6. Repository layout
 
