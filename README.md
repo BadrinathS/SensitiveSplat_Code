@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://badrinaths.github.io/SensitiveSplat/">Project Page</a>
   &nbsp;·&nbsp;
-  <a href="#">Paper</a>
+  <a href="https://arxiv.org/abs/2612.21270">Paper</a>
   &nbsp;·&nbsp;
   <a href="https://huggingface.co/srihar2k3/sensitive-splat">Models</a>
 </p>
